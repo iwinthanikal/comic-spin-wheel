@@ -3,37 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5d74e" />
-  <title>Spin! — Comic Wheel</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#f5f6f8" />
+  <meta name="description" content="Add your group, spin once, and find out who's picking up the bill." />
+  <title>Who’s paying? — Fair Pick</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="scene">
-    <div class="burst burst-one" aria-hidden="true"></div>
-    <div class="burst burst-two" aria-hidden="true"></div>
-    <header class="masthead">
-      <div class="issue-tag">THE BIG DECIDER · NO. 01</div>
-      <h1>SPIN<span>!</span></h1>
-      <p class="subtitle">LET THE WHEEL PICK YOUR NEXT MOVE</p>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Fair Pick home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>fair pick</span>
+      </a>
+      <span class="top-note"><span class="status-dot"></span> A little help settling the bill</span>
     </header>
 
-    <section class="game" aria-label="Spin the wheel">
-      <div class="wheel-wrap">
-        <div class="pointer" aria-hidden="true"><span></span></div>
-        <div class="wheel-frame">
-          <canvas id="wheel" width="720" height="720" role="img" aria-label="A colorful wheel with six choices"></canvas>
-          <div class="hub" aria-hidden="true"><span>GO!</span></div>
-        </div>
-      </div>
-      <button class="spin-button" id="spin" type="button"><span>SPIN IT!</span><i aria-hidden="true">↻</i></button>
-      <p class="nudge" id="nudge">ONE SPIN. ONE ANSWER. NO TAKE-BACKS.</p>
-      <div class="result" id="result" role="status" aria-live="polite"></div>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">THE TABLE DECIDER</p>
+      <h1 id="page-title">Who’s paying<span>?</span></h1>
+      <p class="intro-copy">Add everyone at the table. One spin settles it.</p>
     </section>
-    <footer>GOOD LUCK, CHAMP. <span>★</span></footer>
+
+    <section class="workspace" aria-label="Bill picker">
+      <section class="people-card" aria-labelledby="people-title">
+        <div class="card-heading">
+          <div>
+            <p class="section-kicker">ROUND UP THE TABLE</p>
+            <h2 id="people-title">Who’s in?</h2>
+          </div>
+          <span class="count-pill" id="count" aria-live="polite">4 / 20</span>
+        </div>
+        <p class="card-copy">Add 2–20 people, then give the wheel a spin.</p>
+
+        <div class="people-list" id="people-list" aria-label="People in the draw"></div>
+
+        <button class="add-button" id="add-person" type="button">
+          <span class="add-icon" aria-hidden="true">+</span> Add a person
+        </button>
+        <p class="local-note"><span aria-hidden="true">◈</span> Your list stays saved in this browser.</p>
+      </section>
+
+      <section class="wheel-card" aria-label="Spin to choose who pays">
+        <div class="wheel-heading">
+          <div>
+            <p class="section-kicker">FAIR IS FAIR</p>
+            <h2>Let’s find out.</h2>
+          </div>
+          <span class="sparkle" aria-hidden="true">✳</span>
+        </div>
+        <div class="wheel-area">
+          <div class="wheel-wrap">
+            <div class="pointer" aria-hidden="true"></div>
+            <canvas id="wheel" width="800" height="800" role="img" aria-label="A spin wheel with four people"></canvas>
+            <div class="hub" aria-hidden="true"><span>FAIR<br>PLAY</span></div>
+          </div>
+        </div>
+        <button class="spin-button" id="spin" type="button">
+          <span class="spin-icon" aria-hidden="true">↻</span>
+          <span>Spin the wheel</span>
+        </button>
+        <p class="spin-hint" id="nudge">No hard feelings. It’s the wheel’s call.</p>
+        <div class="result" id="result" role="status" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <footer class="footer"><span>MADE FOR THE MOMENT BEFORE THE CHECK ARRIVES</span><span class="footer-heart" aria-hidden="true">♥</span></footer>
   </main>
+  <template id="person-template">
+    <div class="person-row">
+      <span class="person-number" aria-hidden="true"></span>
+      <label class="visually-hidden person-label">Person name</label>
+      <input class="name-input" type="text" maxlength="24" autocomplete="off" />
+      <label class="color-control" title="Change this person’s wheel color">
+        <span class="visually-hidden">Wheel color</span>
+        <input class="color-input" type="color" />
+      </label>
+      <button class="remove-button" type="button" aria-label="Remove person">×</button>
+    </div>
+  </template>
   <script src="script.js"></script>
 </body>
 </html>
