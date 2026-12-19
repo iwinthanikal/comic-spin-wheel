@@ -135,16 +135,25 @@ function drawWheel() {
     const sizeForName = Math.min(sizeForCount, 235 / Math.max(label.length, 8));
     const fontSize = Math.max(10, Math.min(sizeForCount, sizeForName));
     const radialPosition = Math.max(radius * .59, radius * .81 - (label.length > 12 ? 9 : 0));
+    const middleAngle = (start + slice / 2 + Math.PI * 2) % (Math.PI * 2);
+    const flipLabel = middleAngle > Math.PI / 2 && middleAngle < Math.PI * 1.5;
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(start + slice / 2);
-    ctx.textAlign = 'right';
+    ctx.rotate(middleAngle);
     ctx.textBaseline = 'middle';
     ctx.font = `650 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
     ctx.fillStyle = relativeLuminance(person.color) > .55 ? '#27313c' : '#ffffff';
     ctx.shadowColor = relativeLuminance(person.color) > .55 ? 'rgba(255,255,255,.24)' : 'rgba(20,30,40,.16)';
     ctx.shadowBlur = 1;
-    ctx.fillText(label.length > 20 ? `${label.slice(0, 19)}…` : label, radialPosition, 0, radius * .5);
+    if (flipLabel) {
+      ctx.translate(radialPosition, 0);
+      ctx.rotate(Math.PI);
+      ctx.textAlign = 'left';
+      ctx.fillText(label.length > 20 ? `${label.slice(0, 19)}…` : label, 0, 0, radius * .5);
+    } else {
+      ctx.textAlign = 'right';
+      ctx.fillText(label.length > 20 ? `${label.slice(0, 19)}…` : label, radialPosition, 0, radius * .5);
+    }
     ctx.restore();
   });
 
