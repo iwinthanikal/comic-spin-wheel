@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5d74e" />
+  <title>Spin! — Comic Wheel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="scene">
+    <div class="burst burst-one" aria-hidden="true"></div>
+    <div class="burst burst-two" aria-hidden="true"></div>
+    <header class="masthead">
+      <div class="issue-tag">THE BIG DECIDER · NO. 01</div>
+      <h1>SPIN<span>!</span></h1>
+      <p class="subtitle">LET THE WHEEL PICK YOUR NEXT MOVE</p>
+    </header>
+
+    <section class="game" aria-label="Spin the wheel">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"><span></span></div>
+        <div class="wheel-frame">
+          <canvas id="wheel" width="720" height="720" role="img" aria-label="A colorful wheel with six choices"></canvas>
+          <div class="hub" aria-hidden="true"><span>GO!</span></div>
+        </div>
+      </div>
+      <button class="spin-button" id="spin" type="button"><span>SPIN IT!</span><i aria-hidden="true">↻</i></button>
+      <p class="nudge" id="nudge">ONE SPIN. ONE ANSWER. NO TAKE-BACKS.</p>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </section>
+    <footer>GOOD LUCK, CHAMP. <span>★</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
